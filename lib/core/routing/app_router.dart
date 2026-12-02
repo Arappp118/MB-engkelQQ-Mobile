@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/login_page.dart';
+import '../../features/auth/register_page.dart';
 import '../../features/settings/api_settings_page.dart';
 import '../../features/customer/customer_dashboard_page.dart';
 import '../../features/customer/invoices/customer_invoices_page.dart';
@@ -34,12 +35,19 @@ class AppRouter {
         ),
 
         // ==========================================================
-        // LOGIN
+        // LOGIN & REGISTER
         // ==========================================================
         GoRoute(
           path: '/login',
           builder: (context, state) {
             return const LoginPage();
+          },
+        ),
+
+        GoRoute(
+          path: '/register',
+          builder: (context, state) {
+            return const RegisterPage();
           },
         ),
 
@@ -164,7 +172,9 @@ class AppRouter {
     // BELUM LOGIN
     // ==========================================================
 
-    if (!isAuthenticated && currentPath != '/login') {
+    if (!isAuthenticated &&
+        currentPath != '/login' &&
+        currentPath != '/register') {
       return '/login';
     }
 
@@ -173,7 +183,7 @@ class AppRouter {
     // ==========================================================
 
     if (isAuthenticated) {
-      if (currentPath == '/login') {
+      if (currentPath == '/login' || currentPath == '/register') {
         return _rolePath(authProvider.role);
       }
 

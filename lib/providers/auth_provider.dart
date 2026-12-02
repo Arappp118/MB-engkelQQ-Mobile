@@ -31,6 +31,42 @@ class AuthProvider extends ChangeNotifier {
     return null;
   }
 
+  Future<bool> register({
+    required String name,
+    required String email,
+    String? phone,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    _setLoading(true);
+    _errorMessage = null;
+
+    try {
+      final data = await _authService.register(
+        name: name,
+        email: email,
+        phone: phone,
+        password: password,
+        passwordConfirmation: passwordConfirmation,
+      );
+
+      final user = data['user'];
+
+      if (user is Map) {
+        _user = Map<String, dynamic>.from(user);
+      } else {
+        await loadCurrentUser();
+      }
+
+      return true;
+    } catch (error) {
+      _errorMessage = _extractErrorMessage(error);
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
   Future<bool> login({required String email, required String password}) async {
     _setLoading(true);
     _errorMessage = null;

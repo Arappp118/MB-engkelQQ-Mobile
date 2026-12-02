@@ -12,6 +12,27 @@ class AuthService {
   final ApiClient _apiClient;
   final SecureStorage _storage;
 
+  Future<Map<String, dynamic>> register({
+    required String name,
+    required String email,
+    String? phone,
+    required String password,
+    required String passwordConfirmation,
+  }) async {
+    final response = await _apiClient.post(
+      ApiConstants.register,
+      body: {
+        'name': name,
+        'email': email,
+        if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+      },
+    );
+
+    return _persistAuthResponse(response, actionName: 'registrasi');
+  }
+
   Future<Map<String, dynamic>> login({
     required String email,
     required String password,
@@ -21,11 +42,18 @@ class AuthService {
       body: {'email': email, 'password': password},
     );
 
+    return _persistAuthResponse(response, actionName: 'login');
+  }
+
+  Future<Map<String, dynamic>> _persistAuthResponse(
+    Map<String, dynamic> response, {
+    required String actionName,
+  }) async {
     final data = response['data'];
 
     if (data is! Map) {
-      throw const FormatException(
-        'Response login tidak memiliki format data yang valid.',
+      throw FormatException(
+        'Response $actionName tidak memiliki format data yang valid.',
       );
     }
 
@@ -34,7 +62,9 @@ class AuthService {
     final token = dataMap['token'];
 
     if (token is! String || token.isEmpty) {
-      throw const FormatException('Token login tidak ditemukan pada response.');
+      throw FormatException(
+        'Token $actionName tidak ditemukan pada response.',
+      );
     }
 
     await _storage.saveToken(token);
