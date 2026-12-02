@@ -1,0 +1,8 @@
+# Template konfigurasi signing keystore untuk Google Play Store release.
+# Salin file ini menjadi `android/key.properties` (jangan di-commit ke Git)
+# dan isi dengan keystore `.jks` produksi milik Anda.
+storePassword=CHANGE_ME_STORE_PASSWORD
+keyPassword=CHANGE_ME_KEY_PASSWORD
+keyAlias=upload
+storeFile=../app/upload-keystore.jks
+

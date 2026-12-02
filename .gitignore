@@ -49,6 +49,9 @@ app.*.map.json
 
 # Local Android configuration / secrets
 /android/local.properties
+/android/key.properties
+*.jks
+*.keystore
 
 # Generated Android build reports
 /android/build/
